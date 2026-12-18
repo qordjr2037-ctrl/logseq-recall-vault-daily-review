@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PLUGIN_NAME: logseq-recall-vault-daily-review
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test
+        run: node test.js
+      - name: Build zip
+        id: build
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p dist/${{ env.PLUGIN_NAME }}
+          cp package.json index.html index.js style.css lsplugin.user.js icon.png README.md LICENSE dist/${{ env.PLUGIN_NAME }}/
+          cd dist && zip -r ${{ env.PLUGIN_NAME }}-$version.zip ${{ env.PLUGIN_NAME }}
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.build.outputs.version }}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "${{ steps.build.outputs.version }}" --notes "Release $tag"
+          gh release upload "$tag" dist/${{ env.PLUGIN_NAME }}-${{ steps.build.outputs.version }}.zip --clobber
