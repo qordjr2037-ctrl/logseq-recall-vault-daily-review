@@ -1,0 +1,27 @@
+{
+  "name": "logseq-recall-vault-daily-review",
+  "version": "1.0.0",
+  "description": "Turn the ^^highlighted^^ passages in your Logseq graph into short daily spaced-repetition review cards, with a link back to the source block.",
+  "main": "index.html",
+  "license": "MIT",
+  "author": "DeskWorks AI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/logseq-recall-vault-daily-review"
+  },
+  "keywords": [
+    "logseq",
+    "logseq-plugin",
+    "highlights",
+    "spaced-repetition",
+    "review"
+  ],
+  "logseq": {
+    "id": "logseq-recall-vault-daily-review",
+    "title": "Recall Vault Daily Review",
+    "icon": "./icon.png"
+  },
+  "scripts": {
+    "test": "node test.js"
+  }
+}
