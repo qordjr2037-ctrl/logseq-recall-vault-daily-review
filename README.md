@@ -1,5 +1,9 @@
 # Recall Vault Daily Review for Logseq
 
+> **Free Readwise & Anki SM-2 alternative for Logseq** — Turn highlights, Kindle clippings, and Markdown notes into daily spaced-repetition review cards with zero cloud lock-in.
+> **[Try the 5-second free browser demo (no signup)](https://qordjr2037-ctrl.github.io/workflow-playbooks/recall-vault/?src=gh-logseq)** · **[Automated Team / Pro Vault Sync](https://4eok.185.8.106.224.sslip.io/h/M118?utm_source=gh-logseq)**
+
+
 Turn the passages you highlight in Logseq into a short daily review, so the ideas you marked come back to you before you forget them.
 
 ![Daily review panel](screenshot.png)
